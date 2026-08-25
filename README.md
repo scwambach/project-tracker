@@ -11,7 +11,7 @@ A Next.js application that tracks and displays the last **dependency update/upgr
 - 🎨 Visual aging indicators - cards change appearance based on how long since last upgrade
   - 🌱 **Fresh & Active** (0-7 days) - pulsing green
   - 🌿 **Pretty Fresh** (8-21 days) - yellow
-  - 🍂 **Getting Dusty** (22-45 days) - orange  
+  - 🍂 **Getting Dusty** (22-45 days) - orange
   - 🥀 **Needs Love** (46-60 days) - red
   - 💀 **Ancient Relic** (60+ days) - grayscale "dead" effect
 - ➕ Easily add/remove repositories to track
@@ -24,8 +24,9 @@ A Next.js application that tracks and displays the last **dependency update/upgr
 ## How It Works
 
 The tracker searches through the last 100 commits in each repository to find the most recent commit containing dependency update keywords:
+
 - "upgrade"
-- "update"  
+- "update"
 - "npm update"
 - "chore: upgrade"
 - "chore(deps)"
