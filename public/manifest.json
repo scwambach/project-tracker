@@ -1,0 +1,16 @@
+{
+  "name": "Project Tracker",
+  "short_name": "Tracker",
+  "description": "Track dependency updates across your GitHub repositories",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
