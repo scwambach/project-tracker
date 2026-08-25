@@ -16,7 +16,8 @@ async function getOctokit() {
 
       // Prefer GITHUB_PRIVATE_KEY for deployment environments (Netlify, Vercel, etc.)
       if (process.env.GITHUB_PRIVATE_KEY) {
-        privateKey = process.env.GITHUB_PRIVATE_KEY;
+        // Replace literal \n with actual newlines (required for Netlify)
+        privateKey = process.env.GITHUB_PRIVATE_KEY.replace(/\\n/g, "\n");
       } else {
         // Fallback to file path for local development
         const privateKeyPath = path.join(
