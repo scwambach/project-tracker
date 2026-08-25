@@ -9,14 +9,22 @@ async function getOctokit() {
   if (
     process.env.GITHUB_APP_ID &&
     process.env.GITHUB_INSTALLATION_ID &&
-    process.env.GITHUB_PRIVATE_KEY_PATH
+    (process.env.GITHUB_PRIVATE_KEY || process.env.GITHUB_PRIVATE_KEY_PATH)
   ) {
     try {
-      const privateKeyPath = path.join(
-        process.cwd(),
-        process.env.GITHUB_PRIVATE_KEY_PATH,
-      );
-      const privateKey = fs.readFileSync(privateKeyPath, "utf8");
+      let privateKey: string;
+
+      // Prefer GITHUB_PRIVATE_KEY for deployment environments (Netlify, Vercel, etc.)
+      if (process.env.GITHUB_PRIVATE_KEY) {
+        privateKey = process.env.GITHUB_PRIVATE_KEY;
+      } else {
+        // Fallback to file path for local development
+        const privateKeyPath = path.join(
+          process.cwd(),
+          process.env.GITHUB_PRIVATE_KEY_PATH!,
+        );
+        privateKey = fs.readFileSync(privateKeyPath, "utf8");
+      }
 
       return new Octokit({
         authStrategy: createAppAuth,
