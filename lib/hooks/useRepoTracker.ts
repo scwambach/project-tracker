@@ -7,6 +7,7 @@ const DEFAULT_REPOS = [
   "scwambach/scottwamba.ch",
   "scwambach/urbanseeds",
   "scwambach/poseycounty",
+  "scwambach/nextjs-boilerplate:redo",
   "scwambach/hayniescorner",
   "scwambach/sproutdesign-v2",
   "scwambach/hcad-frontporchfest",
