@@ -4,7 +4,7 @@ import { RepoData } from "../types";
 const DEFAULT_REPOS = [
   "scwambach/thechugs",
   "scwambach/veganeatsandtreats:main",
-  "scwambach/scottwamba.ch",
+  "scwambach/scottwamba.ch:primary",
   "scwambach/urbanseeds",
   "scwambach/poseycounty",
   "scwambach/nextjs-boilerplate:redo",
