@@ -14,7 +14,7 @@ const DEFAULT_REPOS = [
   "scwambach/wambachaudio",
   "scwambach/markItDown",
   "scwambach/grantedtristate",
-  "scwambach/hauntedhistoricevansville:next-update",
+  "scwambach/hauntedhistoricevansville:main",
   "scwambach/pangea",
 ];
 
