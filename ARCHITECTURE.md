@@ -19,6 +19,7 @@ project-tracker/
 └── lib/                    # Business logic and utilities
     ├── hooks/
     │   └── useRepoTracker.ts  # Custom hook for repo tracking logic
+    ├── auth.ts             # Password check used by middleware.ts and the API route
     ├── repos.json          # Tracked repos, grouped as client or personal
     ├── types.ts            # TypeScript interfaces
     └── utils.ts            # Utility functions (styling, helpers)

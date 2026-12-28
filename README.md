@@ -54,6 +54,7 @@ npm install
 ```
 
 2. Configure environment variables:
+   - Set `TRACKER_PASSWORD` to protect the page and its API. It is required in production: without it, the deployed site stays locked. Any username works. Local `npm run dev` works without one.
    - Copy `.env.local.example` to `.env.local` (if needed)
    - (Optional) Add a GitHub Personal Access Token to `.env` for higher API rate limits:
      ```

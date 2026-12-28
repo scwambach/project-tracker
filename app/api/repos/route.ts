@@ -3,6 +3,7 @@ import { Octokit } from "octokit";
 import { createAppAuth } from "@octokit/auth-app";
 import fs from "fs";
 import path from "path";
+import { requireSignIn } from "@/lib/auth";
 
 // GitHub answers 409 for an empty repo. Retrying can't help and adds about 15 seconds,
 // so 409 joins the statuses Octokit already doesn't retry.
@@ -59,6 +60,10 @@ async function getOctokit() {
 }
 
 export async function POST(request: Request) {
+  // Checked here as well as in middleware, so the data stays locked if middleware is ever skipped.
+  const blocked = await requireSignIn(request);
+  if (blocked) return blocked;
+
   try {
     const { repos } = await request.json();
 
