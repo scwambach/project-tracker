@@ -1,3 +1,5 @@
+export type RepoGroup = "client" | "personal";
+
 export interface RepoData {
   fullName: string;
   owner?: string;

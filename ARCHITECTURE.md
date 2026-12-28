@@ -14,10 +14,12 @@ project-tracker/
 │   ├── Header.tsx          # Page header component
 │   ├── LoadingSpinner.tsx  # Loading state component
 │   ├── RepoCard.tsx        # Repository card component
-│   └── RepoForm.tsx        # Form for adding repos
+│   ├── RepoForm.tsx        # Form for adding repos
+│   └── RepoTabs.tsx        # Client / Personal tabs
 └── lib/                    # Business logic and utilities
     ├── hooks/
     │   └── useRepoTracker.ts  # Custom hook for repo tracking logic
+    ├── repos.json          # Tracked repos, grouped as client or personal
     ├── types.ts            # TypeScript interfaces
     └── utils.ts            # Utility functions (styling, helpers)
 ```

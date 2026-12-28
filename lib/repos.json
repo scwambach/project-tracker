@@ -1,0 +1,33 @@
+{
+  "client": [
+    "scwambach/bronstein-foundation",
+    "scwambach/grantedtristate",
+    "scwambach/hauntedhistoricevansville:main",
+    "scwambach/hayniescorner",
+    "scwambach/hcad-frontporchfest",
+    "scwambach/laplante-legal",
+    "scwambach/pangea",
+    "scwambach/poseycounty",
+    "scwambach/sproutdesign-v2",
+    "scwambach/urbanseeds",
+    "scwambach/veganeatsandtreats:main"
+  ],
+  "personal": [
+    "scwambach/evansvillemusicscene",
+    "scwambach/house-portal",
+    "scwambach/howmanybreadsdoyouknow",
+    "scwambach/markItDown",
+    "scwambach/meal-tracker",
+    "scwambach/namesofthings2.0",
+    "scwambach/neighborly",
+    "scwambach/nextjs-boilerplate",
+    "scwambach/paranormaltracker",
+    "scwambach/project-tracker",
+    "scwambach/scottwamba.ch:primary",
+    "scwambach/thechugs",
+    "scwambach/ticket-system",
+    "scwambach/wambachaudio",
+    "scwambach/whats-inside",
+    "scwambach/yeah-nah"
+  ]
+}
