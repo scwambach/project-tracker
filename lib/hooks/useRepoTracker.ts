@@ -1,27 +1,11 @@
 import { useEffect, useState } from "react";
-import { RepoData } from "../types";
-
-const DEFAULT_REPOS = [
-  "scwambach/thechugs",
-  "scwambach/veganeatsandtreats:main",
-  "scwambach/scottwamba.ch:primary",
-  "scwambach/urbanseeds",
-  "scwambach/poseycounty",
-  "scwambach/nextjs-boilerplate",
-  "scwambach/hayniescorner",
-  "scwambach/sproutdesign-v2",
-  "scwambach/hcad-frontporchfest",
-  "scwambach/wambachaudio",
-  "scwambach/markItDown",
-  "scwambach/grantedtristate",
-  "scwambach/hauntedhistoricevansville:main",
-  "scwambach/pangea",
-];
+import trackedByGroup from "../repos.json";
+import { RepoData, RepoGroup } from "../types";
 
 export function useRepoTracker() {
   const [repos, setRepos] = useState<RepoData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [trackedRepos, setTrackedRepos] = useState<string[]>(DEFAULT_REPOS);
+  const [trackedRepos, setTrackedRepos] = useState<Record<RepoGroup, string[]>>(trackedByGroup);
 
   useEffect(() => {
     fetchRepoData();
@@ -35,7 +19,9 @@ export function useRepoTracker() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ repos: trackedRepos }),
+        body: JSON.stringify({
+          repos: [...trackedRepos.client, ...trackedRepos.personal],
+        }),
       });
 
       const data = await response.json();
@@ -47,16 +33,16 @@ export function useRepoTracker() {
     }
   };
 
-  const addRepo = (repoName: string) => {
-    if (repoName && !trackedRepos.includes(repoName)) {
-      setTrackedRepos([...trackedRepos, repoName]);
+  const addRepo = (repoName: string, group: RepoGroup) => {
+    const tracked = [...trackedRepos.client, ...trackedRepos.personal];
+    if (repoName && !tracked.includes(repoName)) {
+      setTrackedRepos({
+        ...trackedRepos,
+        [group]: [...trackedRepos[group], repoName],
+      });
       return true;
     }
     return false;
-  };
-
-  const removeRepo = (repoName: string) => {
-    setTrackedRepos(trackedRepos.filter((r) => r !== repoName));
   };
 
   const sortedRepos = [...repos].sort((a, b) => {
@@ -68,8 +54,15 @@ export function useRepoTracker() {
     );
   });
 
+  const inGroup = (group: RepoGroup) =>
+    sortedRepos.filter((r) => trackedRepos[group].includes(r.fullName));
+
   return {
-    repos: sortedRepos,
+    reposByGroup: { client: inGroup("client"), personal: inGroup("personal") },
+    counts: {
+      client: trackedRepos.client.length,
+      personal: trackedRepos.personal.length,
+    },
     loading,
     addRepo,
     refreshRepos: fetchRepoData,

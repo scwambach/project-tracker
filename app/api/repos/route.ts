@@ -3,6 +3,11 @@ import { Octokit } from "octokit";
 import { createAppAuth } from "@octokit/auth-app";
 import fs from "fs";
 import path from "path";
+import { requireSignIn } from "@/lib/auth";
+
+// GitHub answers 409 for an empty repo. Retrying can't help and adds about 15 seconds,
+// so 409 joins the statuses Octokit already doesn't retry.
+const retry = { doNotRetry: [400, 401, 403, 404, 409, 410, 422, 451] };
 
 async function getOctokit() {
   // Try GitHub App authentication first (more secure, works with private repos)
@@ -28,6 +33,7 @@ async function getOctokit() {
       }
 
       return new Octokit({
+        retry,
         authStrategy: createAppAuth,
         auth: {
           appId: process.env.GITHUB_APP_ID,
@@ -44,15 +50,20 @@ async function getOctokit() {
   // Fallback to Personal Access Token (simpler, also works with private repos)
   if (process.env.GITHUB_ACCESS_TOKEN) {
     return new Octokit({
+      retry,
       auth: process.env.GITHUB_ACCESS_TOKEN,
     });
   }
 
   // No authentication (public repos only, lower rate limits)
-  return new Octokit();
+  return new Octokit({ retry });
 }
 
 export async function POST(request: Request) {
+  // Checked here as well as in middleware, so the data stays locked if middleware is ever skipped.
+  const blocked = await requireSignIn(request);
+  if (blocked) return blocked;
+
   try {
     const { repos } = await request.json();
 
@@ -156,6 +167,8 @@ export async function POST(request: Request) {
 
           if (error.status === 404) {
             errorMessage = `Repository not found. Check the repo name or make sure it's public.`;
+          } else if (error.status === 409) {
+            errorMessage = "No commits yet. This repository is empty.";
           } else if (error.status === 403) {
             errorMessage = `Access forbidden. The repo might be private - add a GITHUB_ACCESS_TOKEN to your .env file.`;
           } else if (error.status === 401) {

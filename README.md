@@ -18,6 +18,7 @@ A Next.js application that tracks and displays the last **dependency update/upgr
 - 🌓 Dark mode support
 - 🔄 Real-time refresh capability
 - 🎯 Branch-specific tracking
+- 🗂️ Client and Personal tabs, set in `lib/repos.json` (the dependency monitor reads the same file)
 - 🔍 SEO optimized with Open Graph and Twitter Card metadata
 - 📱 PWA-ready with manifest.json
 
@@ -53,6 +54,7 @@ npm install
 ```
 
 2. Configure environment variables:
+   - Set `TRACKER_PASSWORD` to protect the page and its API. It is required in production: without it, the deployed site stays locked. Any username works. Local `npm run dev` works without one.
    - Copy `.env.local.example` to `.env.local` (if needed)
    - (Optional) Add a GitHub Personal Access Token to `.env` for higher API rate limits:
      ```
